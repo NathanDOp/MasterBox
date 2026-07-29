@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MasterBox Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="app-body">
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">📦</div>
+                <div>
+                    <h2>MasterBox</h2>
+                    <p>Storage OS</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a class="active" href="#">Dashboard</a>
+                <a href="#">Collections</a>
+                <a href="#">Files</a>
+                <a href="#">Settings</a>
+            </nav>
+        </aside>
+
+        <main class="main-panel">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">Welcome back</p>
+                    <h1>MasterBox Dashboard</h1>
+                </div>
+                <a class="primary-btn" href="/add">Add Item</a>
+            </header>
+
+            <section class="hero-card">
+                <div>
+                    <h2>Keep your workspace organized</h2>
+                    <p>Manage records in a polished app experience backed by PostgreSQL.</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <strong>{{ items|length }}</strong>
+                        <span>Items</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong>PostgreSQL</strong>
+                        <span>Live storage</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-card">
+                <h3>Recent Items</h3>
+                <form class="item-form" method="post" action="/add">
+                    <input type="text" name="name" placeholder="Item name" required>
+                    <input type="text" name="description" placeholder="Description" required>
+                    <button type="submit">Save</button>
+                </form>
+
+                <ul class="item-list">
+                    {% for item in items %}
+                    <li class="item-row">
+                        <div>
+                            <strong>{{ item.name }}</strong>
+                            <p>{{ item.description }}</p>
+                        </div>
+                        <form method="post" action="{{ url_for('delete_item', item_id=item.id) }}">
+                            <button type="submit" class="delete-btn">Delete</button>
+                        </form>
+                    </li>
+                    {% else %}
+                    <li class="empty">No items yet.</li>
+                    {% endfor %}
+                </ul>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
