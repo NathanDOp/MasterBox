@@ -27,10 +27,15 @@
         <main class="main-panel">
             <header class="topbar">
                 <div>
-                    <p class="eyebrow">Welcome back</p>
+                    <p class="eyebrow">Welcome back, {{ username }}</p>
                     <h1>MasterBox Dashboard</h1>
                 </div>
-                <a class="primary-btn" href="/add">Add Item</a>
+                <div class="topbar-actions">
+                    <a class="primary-btn" href="/add">Add Item</a>
+                    <form method="post" action="{{ url_for('logout') }}">
+                        <button type="submit" class="secondary-btn">Logout</button>
+                    </form>
+                </div>
             </header>
 
             <section class="hero-card">
